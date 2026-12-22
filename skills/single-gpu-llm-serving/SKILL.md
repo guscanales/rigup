@@ -31,8 +31,8 @@ Bytes per value: 2 for fp16/bf16, 1 for fp8 or q8, about 0.5 for q4.
 Run the calculator on the model's `config.json`:
 
 ```bash
-python3 scripts/kv_budget.py --config config.json --kv-gb 4.16 --dtype fp8
-python3 scripts/kv_budget.py --layers 48 --kv-heads 4 --head-dim 128 --context 81920 --dtype fp8
+python3 "${CLAUDE_SKILL_DIR}/scripts/kv_budget.py" --config config.json --kv-gb 4.16 --dtype fp8
+python3 "${CLAUDE_SKILL_DIR}/scripts/kv_budget.py" --layers 48 --kv-heads 4 --head-dim 128 --context 81920 --dtype fp8
 ```
 
 What this tells you:
@@ -61,7 +61,7 @@ A model that loads is not a model that works. Do not report success until all of
 1. **Short request** returns text.
 2. **Tool calls** parse on every API the client uses:
    ```bash
-   python3 scripts/toolcheck.py --base-url http://localhost:8000
+   python3 "${CLAUDE_SKILL_DIR}/scripts/toolcheck.py" --base-url http://localhost:8000
    ```
    It sends three requests each to the OpenAI and Anthropic endpoints at temperature 0. Anything below 6/6 rules the model out for coding agents.
 3. **Long prompt** near the context limit, with a random code hidden in the middle for the model to retrieve. This catches memory that is only allocated during prefill.
